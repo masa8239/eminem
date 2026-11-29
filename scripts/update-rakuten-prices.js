@@ -53,7 +53,42 @@ function readImportShops(file = IMPORT_SHOPS_FILE) {
   try { return new Set((JSON.parse(fs.readFileSync(file, 'utf8')).shops || []).map(shop => shop && shop.name).filter(name => typeof name === 'string' && name)); }
   catch { return new Set(); }
 }
-const STOCK_WARN_DAYS = 5; // この回数続けて新品が見つからない製品に注意を付ける
+const STOCK_WARN_DAYS = 5;
+// 値段の見張り: 性能1点あたりの値段が、その回の普通の値段の中央値の何倍まで・何分の1までなら出すか
+// （2026-11-29 の値段で決めた。普通の店の最大は RTX 5090 の 3.0 倍、取り寄せ品の最大は RTX 3090 Ti の 4.9 倍、最小は 0.48 倍。
+//   11/26 の取り違え（Core i7-10700 に PC 本体 ¥399,500 = 16.9 倍、Core i7-13700T に ¥219,000 = 5.4 倍）は止まる）
+const WATCH_MAX_RATIO = 4, WATCH_MAX_RATIO_IMPORT = 5.2, WATCH_MIN_RATIO = 0.25;
+// 直近14日の値段の中央値の半分未満に急に下がった値段も止める（付属品・別の商品の取り違え）。上は2倍上限で止まる
+const WATCH_DROP_RATIO = 0.5;
+function watchContext(products, models) {
+  const score = new Map(models.filter(m => m.score > 0).map(m => [`${m.category}\0${m.modelName}`, m.score]));
+  const base = {};
+  for (const category of ['cpu', 'gpu']) {
+    const ratios = products.filter(p => p.category === category && !p.import && Number.isSafeInteger(p.price) && score.has(`${category}\0${p.modelName}`))
+      .map(p => p.price / score.get(`${category}\0${p.modelName}`)).sort((a, b) => a - b);
+    // 比べる相手が少ないときは使わない
+    if (ratios.length >= 10) base[category] = ratios[ratios.length >> 1];
+  }
+  return {score, base};
+}
+function watchProblem(product, context, autoReference) {
+  const s = context.score.get(`${product.category}\0${product.modelName}`);
+  const base = context.base[product.category];
+  if (s && base && Number.isSafeInteger(product.price)) {
+    const ratio = product.price / s / base;
+    const max = product.import ? WATCH_MAX_RATIO_IMPORT : WATCH_MAX_RATIO;
+    if (ratio > max) return `性能に比べて値段が高すぎる（性能1点あたり、普通の値段の ${ratio.toFixed(1)} 倍。上限 ${max} 倍）`;
+    if (ratio < WATCH_MIN_RATIO) return `性能に比べて値段が安すぎる（性能1点あたり、普通の値段の ${ratio.toFixed(2)} 倍。下限 ${WATCH_MIN_RATIO} 倍）`;
+  }
+  const ref = autoReference && !product.import ? autoReference(product.category, product.modelName) : 0;
+  if (ref && product.price < ref * WATCH_DROP_RATIO) return `直近の値段（中央値 ¥${ref.toLocaleString('ja-JP')}）の半分未満に急に下がった`;
+  return '';
+}
+function watchPrices({products, models, fetchedAt, autoReference}) {
+  const context = watchContext(products, models);
+  return products.filter(p => (p.category === 'cpu' || p.category === 'gpu') && p.fetchedAt === fetchedAt)
+    .map(product => ({product, context, problem: watchProblem(product, context, autoReference)})).filter(w => w.problem);
+} // この回数続けて新品が見つからない製品に注意を付ける
 
 function readSheetsConfig() {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'sheets.json'), 'utf8')); } catch { return {}; }
@@ -108,7 +143,8 @@ async function loadModels(fetchImpl) {
         sheetRows.push({category, sheetName: item.sheetName || item.name, modelName: item.name, priceValid: price !== null, discontinued: Boolean(item.discontinued)});
         if (models.get(key)?.fromSheet) return; // 同名の行は最初（シート上で上）の1件を使う
         const builtin = models.get(key)?.referencePrice ?? null;
-        models.set(key, {category, modelName: item.name, referencePrice: price ?? builtin, fromSheet: true, sheetPriceValid: price !== null, discontinued: Boolean(item.discontinued)});
+        models.set(key, {category, modelName: item.name, referencePrice: price ?? builtin, fromSheet: true, sheetPriceValid: price !== null, discontinued: Boolean(item.discontinued),
+          ...(Number(item.score) > 0 ? {score: Number(item.score)} : {})});
       });
     } catch {
       console.log(`${category}: スプレッドシートを取得できなかったため内蔵データのモデル名を使います`);
@@ -342,6 +378,22 @@ async function main(env = process.env, fetchImpl = fetch, options = {}) {
     });
   }
 
+  // ---- 値段の見張り（2026-11-29 追加）----
+  // この回に取れた CPU・GPU の値段のうち、ありえない値段を出さずに止める。止めた製品は前回の値段を引き継ぐか、
+  // 「見張りで止めた」として unmatched に残し、要確認リスト（type: watch）に理由を書く
+  const watched = watchPrices({products, models, fetchedAt, now, previous, autoReference});
+  for (const w of watched) {
+    const i = products.indexOf(w.product);
+    if (i < 0) continue;
+    const kept = previous.get(`${w.product.category}\0${w.product.modelName}`);
+    const keep = kept && kept.status === 'ok' && !kept.import === !w.product.import && now - new Date(kept.fetchedAt) < KEEP_PREVIOUS_MS
+      && !watchProblem(kept, w.context);
+    if (keep) products[i] = kept; else products.splice(i, 1);
+    unmatched.push({category: w.product.category, modelName: w.product.modelName, reason: '見張りで止めた: ' + w.problem, held: true,
+      heldPrice: w.product.price, heldShop: w.product.shopName || '', heldItem: String(w.product.itemName || '').slice(0, 100), keptPrevious: Boolean(keep)});
+    log(`値段の見張り: ${w.product.modelName} ¥${w.product.price.toLocaleString('ja-JP')}（${w.product.shopName || ''}）を止めました。${w.problem}`);
+  }
+
   // メモリ: 規格ごとに Yahoo!ショッピングの最安キットを探す（製品名ではなく規格で並べる）
   let ramFound = 0;
   for (const spec of auditOnly || options.skipRam ? [] : (options.ramSpecs || RAM_SPECS)) {
@@ -568,6 +620,13 @@ async function main(env = process.env, fetchImpl = fetch, options = {}) {
     issues.push({category: u.category, modelName: row.sheetName, type: 'price',
       issue: `「価格(円)」の ${u.reference.toLocaleString('ja-JP')} 円が今の相場より大幅に低い可能性があります。ストアの新品はすべて ${u.marketFrom.toLocaleString('ja-JP')} 円以上で、2倍の上限を超えるため採用していません。相場が上がったなら「価格(円)」を今の値段に直してください（サイトでは「価格を確認中」と表示しています）`});
   }
+  // 値段の見張りで止めた製品（運営者が確かめられるように理由を残す）
+  for (const u of unmatched) {
+    if (!u.held) continue;
+    const row = rows.find(r => r.category === u.category && r.modelName === u.modelName);
+    issues.push({category: u.category, modelName: row ? row.sheetName : u.modelName, type: 'watch',
+      issue: `値段の見張りで止めました（${u.heldShop} の ¥${u.heldPrice.toLocaleString('ja-JP')}「${u.heldItem.slice(0, 40)}」）。理由: ${u.reason.replace('見張りで止めた: ', '')}。${u.keptPrevious ? '前回の値段を出しています。' : 'サイトでは値段を出していません。'}正しい値段なら、Claude に伝えて見張りの決まりを見直してください`});
+  }
   // 仕様（コア数・クロック・VRAM など）を照合表と比べる
   issues.push(...checkSpecs(models.specRows || [], options.specReference));
   // 新品の出品が続けて見つからない製品（中古しか売っていない可能性）。最近の取得日のどれにも価格がない行を知らせる
@@ -595,7 +654,7 @@ async function main(env = process.env, fetchImpl = fetch, options = {}) {
   let unchanged = false;
   try { unchanged = JSON.stringify(JSON.parse(fs.readFileSync(auditFile, 'utf8')).issues) === JSON.stringify(issues); } catch { /* 初回 */ }
   if (!unchanged) fs.writeFileSync(auditFile, JSON.stringify({checkedAt: fetchedAt, issues}, null, 1) + '\n');
-  log(`スプレッドシートの要確認: モデル名 ${issues.filter(i => i.type === 'name').length} 件 / 重複 ${issues.filter(i => i.type === 'duplicate').length} 件 / 価格 ${issues.filter(i => i.type === 'price').length} 件 / 仕様 ${issues.filter(i => i.type === 'spec').length} 件 / 新品なし ${issues.filter(i => i.type === 'stock').length} 件`);
+  log(`スプレッドシートの要確認: モデル名 ${issues.filter(i => i.type === 'name').length} 件 / 重複 ${issues.filter(i => i.type === 'duplicate').length} 件 / 価格 ${issues.filter(i => i.type === 'price').length} 件 / 見張り ${issues.filter(i => i.type === 'watch').length} 件 / 仕様 ${issues.filter(i => i.type === 'spec').length} 件 / 新品なし ${issues.filter(i => i.type === 'stock').length} 件`);
   // ---- 試しの取り方（GPU）。結果は data/price-trial.json に書くだけで、サイトの表示には使わない ----
   // 本番の価格・履歴・新製品・要確認リストをすべて保存した後に動かす。専用の検索（本番の検索の記録・失敗の回数とは別）で、時間の上限つき
   if (!auditOnly && yahoo.appid && yahoo.failures < 3 && (options.trial ?? !options.output)) {
