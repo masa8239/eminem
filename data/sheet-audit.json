@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-28T01:39:33.803Z",
+ "checkedAt": "2026-11-28T23:59:07.571Z",
  "issues": [
   {
    "category": "cpu",
@@ -64,12 +64,6 @@
   {
    "category": "cpu",
    "modelName": "Core i7-11700F",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "cpu",
-   "modelName": "Core i7-11700K",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
@@ -375,6 +369,12 @@
   },
   {
    "category": "gpu",
+   "modelName": "Radeon RX 7600 XT",
+   "type": "price",
+   "issue": "価格が未入力または不正で、楽天からも取得できていません"
+  },
+  {
+   "category": "gpu",
    "modelName": "Arc A580",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
@@ -393,25 +393,7 @@
   },
   {
    "category": "gpu",
-   "modelName": "GeForce GTX 1650",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
    "modelName": "GeForce GTX 1060 3GB",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
-   "modelName": "GeForce GTX 1650 GDDR6",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
-   "modelName": "GeForce GTX 1650 GDDR5",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
@@ -544,12 +526,6 @@
   {
    "category": "cpu",
    "modelName": "Core i7-11700F",
-   "type": "stock",
-   "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
-  },
-  {
-   "category": "cpu",
-   "modelName": "Core i7-11700K",
    "type": "stock",
    "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
   },
