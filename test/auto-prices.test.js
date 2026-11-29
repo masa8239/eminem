@@ -482,6 +482,29 @@ test('when nothing matches, the run searches once more with the wording shops us
   assert.ok(Array.isArray(miss.seen));
 });
 
+test('the price watch holds a price far out of line with the performance', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prices-'));
+  const output = path.join(dir, 'rakuten-prices.json');
+  const names = ['5090', '5080', '5070', '5060', '4090', '4080', '4070', '4060', '3090', '3080', '3070', '3060'];
+  // 性能 1点あたり 8 円前後の普通の値段。RTX 3060 だけ PC 本体のような値段（約 50 倍）
+  const price = n => n === '3060' ? 5_000_000 : 8 * (40000 - names.indexOf(n) * 2500);
+  const models = names.map((n, i) => ({category: 'gpu', modelName: 'GeForce RTX ' + n, referencePrice: price(n), score: 40000 - i * 2500}));
+  const hit = (q, shop, add) => ({code: q + shop, name: 'MSI GeForce ' + q + ' グラフィックボード', price: price(q.replace('RTX ', '')) + add, inStock: true, condition: 'new', url: 'https://store.shopping.yahoo.co.jp/' + shop + '/1.html', seller: {name: shop}});
+  const fetchImpl = async url => ({ok: true, json: async () => ({hits: [hit(url.searchParams.get('query'), 'A', 0), hit(url.searchParams.get('query'), 'B', 100)]})});
+  const opts = {skipRam: true, skipBlender: true, skipParts: true, skipFixedParts: true, skipBoardSpecs: true, skipSheetParts: true,
+    corrections: NO_FIX, models, output, delayMs: 0, log() {}, discoveryQueries: [], affiliate: {}, importShops: new Set(), trustedShops: new Set(), now: new Date('2026-11-29T00:00:00Z')};
+  assert.equal(await main({YAHOO_CLIENT_ID: 'y'}, fetchImpl, opts), 0);
+  const data = JSON.parse(fs.readFileSync(output, 'utf8'));
+  assert.equal(data.products.find(p => p.modelName === 'GeForce RTX 3060'), undefined);   // 出さない
+  const held = data.unmatched.find(u => u.modelName === 'GeForce RTX 3060');
+  assert.equal(held.held, true);
+  assert.match(held.reason, /高すぎる/);
+  assert.equal(held.keptPrevious, false);
+  assert.equal(data.products.find(p => p.modelName === 'GeForce RTX 3070').price, price('3070'));  // ほかの製品はそのまま
+  const audit = JSON.parse(fs.readFileSync(path.join(dir, 'sheet-audit.json'), 'utf8')).issues;
+  assert.ok(audit.some(i => i.type === 'watch' && i.modelName === 'GeForce RTX 3060'));
+});
+
 test('an affiliate run that yields no usable links keeps the previous price file', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prices-'));
   const output = path.join(dir, 'rakuten-prices.json');

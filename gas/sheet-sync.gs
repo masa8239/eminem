@@ -93,6 +93,8 @@ function benchcoreRun_(dryRun) {
     if (issue.type === 'stock') stockIssues[issueKey] = issue.issue;
     // 価格(円)が今の相場より大幅に低い（ストアの新品がすべてその2倍を超える）行。価格(円)のセルを赤くして知らせる
     if (issue.type === 'price' && String(issue.issue).indexOf('今の相場より大幅に低い') >= 0) stalePrices[issueKey] = issue.issue;
+    // 値段の見張りで止めた製品も、価格(円)のセルを赤くして理由をメモに書く（見張りが外れたら元に戻る）
+    if (issue.type === 'watch') stalePrices[issueKey] = issue.issue;
   });
 
   var log = [];
@@ -167,7 +169,7 @@ function benchcoreRun_(dryRun) {
         var stale = stalePrices[key] || '';
         var ok = ((typeof current === 'number' && current >= 1000 && current % 1 === 0) || Boolean(product) || Boolean(unpriceable[key])) && !stale;
         if (!ok && priceBackgrounds[i][0] !== BENCHCORE_COLOR_PRICE) {
-          log.push(sheet.getName() + ' / ' + name + ': 価格を確認（現在の値: ' + (current === '' ? '(空)' : current) + '）' + (stale ? ' 相場より大幅に低い' : ''));
+          log.push(sheet.getName() + ' / ' + name + ': 価格を確認（現在の値: ' + (current === '' ? '(空)' : current) + '）' + (stale ? ' ' + String(stale).slice(0, 30) : ''));
           if (!dryRun) {
             priceCell.setBackground(BENCHCORE_COLOR_PRICE);
             priceCell.setNote(stale || '価格を確認してください。円の整数（例: 98000）で入力します。');
