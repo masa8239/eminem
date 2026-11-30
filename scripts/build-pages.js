@@ -200,7 +200,12 @@ function specRows(item) {
 function productPage(item, list, updated) {
   const cat = item.category === 'cpu' ? 'CPU' : 'GPU';
   const scoreName = item.category === 'cpu' ? 'PassMark（マルチスレッド）' : '3DMark Time Spy（グラフィックスコア）';
-  const title = `${item.name} の最安値と性能（${item.category === 'cpu' ? 'PassMark' : '3DMark'}・Blender）| BENCHCORE`;
+  // 検索結果の一覧で答え（スコアと値段）が見えるように、題名に数字を入れる（2026-11-30、Search Console で「285k passmark」などの検索が来ていたため）
+  const metricShort = item.category === 'cpu' ? 'PassMark' : '3DMark Time Spy';
+  const priceWord = item.offer ? `・${item.offer.import ? '取り寄せ品' : '最安値'} ${yen(item.offer.price)}` : '';
+  const title = item.score > 0
+    ? `${item.name} の ${metricShort} スコア ${num(item.score)}${priceWord} | BENCHCORE`
+    : `${item.name} の最安値と性能（${item.category === 'cpu' ? 'PassMark' : '3DMark'}・Blender）| BENCHCORE`;
   const parts = [];
   if (item.offer) parts.push(`${item.offer.import ? '取り寄せ品の価格' : '最安値'} ${yen(item.offer.price)}`);
   if (item.score > 0) parts.push(`${item.category === 'cpu' ? 'PassMark' : '3DMark Time Spy'} ${num(item.score)}`);
