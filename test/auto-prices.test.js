@@ -640,7 +640,10 @@ test('product pages show only known values, skip empty products and escape names
   assert.deepEqual(data.cpu.map(x => x.name), ['Ryzen 7 7800X3D', 'Ryzen 5 7600X', 'Core Ultra 7 270K Plus']);
   assert.equal(data.cpu[1].offer, null);
   const html = productPage(data.cpu[0], data.cpu, '2026/11/14');
-  assert.match(html, /<title>Ryzen 7 7800X3D の最安値と性能/);
+  assert.match(html, /<title>Ryzen 7 7800X3D の PassMark スコア 34,000・最安値 ¥53,280 \| BENCHCORE<\/title>/);
+  // 値段がない製品は値段を書かない。スコアがない製品は前の題名
+  assert.match(productPage(data.cpu[1], data.cpu, '2026/11/14'), /<title>Ryzen 5 7600X の PassMark スコア 28,000 \| BENCHCORE<\/title>/);
+  assert.match(productPage(data.cpu[2], data.cpu, '2026/11/14'), /<title>Core Ultra 7 270K Plus の最安値と性能/);
   assert.match(html, /¥53,280/);
   assert.match(html, /rel="sponsored noopener"/);
   assert.match(html, /2製品中 1 位/);
