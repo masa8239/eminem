@@ -1,12 +1,4 @@
 {
- "checkedAt": "2026-11-30T16:18:56.557Z",
- "candidates": [
-  {
-   "category": "cpu",
-   "modelName": "Ryzen 5 5500F",
-   "listings": 4,
-   "medianPrice": 18765,
-   "example": "AMD　Ryzen 5 5500F BOX With Wraith Stealth Cooler (6C12T3.0GHz65W) ［ Ryzen 5 / Socket AM4］　100-100001905BOX"
-  }
- ]
+ "checkedAt": "2026-12-01T08:43:05.087Z",
+ "candidates": []
 }
