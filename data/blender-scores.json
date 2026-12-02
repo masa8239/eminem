@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-01T08:43:05.087Z",
+ "checkedAt": "2026-12-02T15:17:58.494Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
@@ -536,8 +536,8 @@
     "deviceName": "AMD Ryzen 5 5600XT 6-Core Processor"
    },
    "Ryzen 5 5600X": {
-    "score": 151.25,
-    "samples": 241,
+    "score": 151.24,
+    "samples": 242,
     "deviceName": "AMD Ryzen 5 5600X 6-Core Processor"
    },
    "Ryzen 5 5600": {
@@ -837,8 +837,8 @@
     "deviceName": "AMD Radeon RX 9070 XT"
    },
    "GeForce RTX 3070": {
-    "score": 3190.15,
-    "samples": 312,
+    "score": 3189.79,
+    "samples": 313,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 3070"
    },
@@ -957,8 +957,8 @@
     "deviceName": "NVIDIA TITAN V"
    },
    "Radeon RX 9060 XT": {
-    "score": 1615,
-    "samples": 213,
+    "score": 1615.13,
+    "samples": 214,
     "computeType": "HIP",
     "deviceName": "AMD Radeon RX 9060 XT"
    },
