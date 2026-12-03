@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-02T15:17:58.494Z",
+ "checkedAt": "2026-12-03T19:57:33.175Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
@@ -426,8 +426,8 @@
     "deviceName": "Intel Core i7-11700K @ 3.60GHz"
    },
    "Ryzen 5 7600": {
-    "score": 198.08,
-    "samples": 69,
+    "score": 198.14,
+    "samples": 70,
     "deviceName": "AMD Ryzen 5 7600 6-Core Processor"
    },
    "Ryzen 5 7500F": {
@@ -536,8 +536,8 @@
     "deviceName": "AMD Ryzen 5 5600XT 6-Core Processor"
    },
    "Ryzen 5 5600X": {
-    "score": 151.24,
-    "samples": 242,
+    "score": 151.23,
+    "samples": 243,
     "deviceName": "AMD Ryzen 5 5600X 6-Core Processor"
    },
    "Ryzen 5 5600": {
@@ -957,8 +957,8 @@
     "deviceName": "NVIDIA TITAN V"
    },
    "Radeon RX 9060 XT": {
-    "score": 1615.13,
-    "samples": 214,
+    "score": 1615.25,
+    "samples": 215,
     "computeType": "HIP",
     "deviceName": "AMD Radeon RX 9060 XT"
    },
@@ -1041,8 +1041,8 @@
     "deviceName": "NVIDIA GeForce GTX 1660 Ti"
    },
    "Radeon RX 5600 XT": {
-    "score": 696.34,
-    "samples": 21,
+    "score": 724.49,
+    "samples": 22,
     "computeType": "HIP",
     "deviceName": "AMD Radeon RX 5600 XT"
    },
