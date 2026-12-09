@@ -1,13 +1,13 @@
 {
- "checkedAt": "2026-12-08T06:15:28.326Z",
+ "checkedAt": "2026-12-09T03:55:49.548Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
   "blenderVersion": "4.5.0",
   "scores": {
    "Ryzen 9 9950X3D": {
-    "score": 663.16,
-    "samples": 1309,
+    "score": 663.28,
+    "samples": 1314,
     "deviceName": "AMD Ryzen 9 9950X3D 16-Core Processor"
    },
    "Ryzen 9 9950X": {
@@ -704,6 +704,11 @@
     "score": 85.54,
     "samples": 8,
     "deviceName": "AMD Ryzen 5 3500X 6-Core Processor"
+   },
+   "Ryzen 5 3400G": {
+    "score": 68.67,
+    "samples": 12,
+    "deviceName": "AMD Ryzen 5 3400G with Radeon Vega Graphics"
    }
   }
  },
