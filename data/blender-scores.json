@@ -1,13 +1,13 @@
 {
- "checkedAt": "2026-12-09T03:55:49.548Z",
+ "checkedAt": "2026-12-10T07:53:50.332Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
   "blenderVersion": "4.5.0",
   "scores": {
    "Ryzen 9 9950X3D": {
-    "score": 663.28,
-    "samples": 1314,
+    "score": 663.23,
+    "samples": 1316,
     "deviceName": "AMD Ryzen 9 9950X3D 16-Core Processor"
    },
    "Ryzen 9 9950X": {
@@ -536,8 +536,8 @@
     "deviceName": "AMD Ryzen 5 5600XT 6-Core Processor"
    },
    "Ryzen 5 5600X": {
-    "score": 151.23,
-    "samples": 243,
+    "score": 151.24,
+    "samples": 244,
     "deviceName": "AMD Ryzen 5 5600X 6-Core Processor"
    },
    "Ryzen 5 5600": {
@@ -728,8 +728,8 @@
     "deviceName": "NVIDIA GeForce RTX 4090"
    },
    "GeForce RTX 5080": {
-    "score": 9139.01,
-    "samples": 1442,
+    "score": 9139.1,
+    "samples": 1443,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 5080"
    },
@@ -926,8 +926,8 @@
     "deviceName": "Intel Arc A750 Graphics"
    },
    "GeForce RTX 3060": {
-    "score": 2154.86,
-    "samples": 633,
+    "score": 2155.05,
+    "samples": 634,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 3060"
    },
@@ -1033,6 +1033,12 @@
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce GTX 1080 Ti"
    },
+   "Radeon RX 5600 XT": {
+    "score": 752.65,
+    "samples": 23,
+    "computeType": "HIP",
+    "deviceName": "AMD Radeon RX 5600 XT"
+   },
    "GeForce GTX 1660 SUPER": {
     "score": 748.03,
     "samples": 112,
@@ -1044,12 +1050,6 @@
     "samples": 62,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce GTX 1660 Ti"
-   },
-   "Radeon RX 5600 XT": {
-    "score": 724.49,
-    "samples": 22,
-    "computeType": "HIP",
-    "deviceName": "AMD Radeon RX 5600 XT"
    },
    "GeForce GTX 1660": {
     "score": 679.73,
