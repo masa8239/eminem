@@ -1,13 +1,13 @@
 {
- "checkedAt": "2026-12-10T07:53:50.332Z",
+ "checkedAt": "2026-12-11T09:25:37.032Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
   "blenderVersion": "4.5.0",
   "scores": {
    "Ryzen 9 9950X3D": {
-    "score": 663.23,
-    "samples": 1316,
+    "score": 662.93,
+    "samples": 1321,
     "deviceName": "AMD Ryzen 9 9950X3D 16-Core Processor"
    },
    "Ryzen 9 9950X": {
@@ -126,8 +126,8 @@
     "deviceName": "AMD Ryzen 9 7900X3D 12-Core Processor"
    },
    "Ryzen 9 5950X": {
-    "score": 391.47,
-    "samples": 491,
+    "score": 391.43,
+    "samples": 492,
     "deviceName": "AMD Ryzen 9 5950X 16-Core Processor"
    },
    "Core i7-13700K": {
@@ -146,8 +146,8 @@
     "deviceName": "Intel Core i9-12900KS"
    },
    "Ryzen 9 5900XT": {
-    "score": 363.54,
-    "samples": 77,
+    "score": 363.35,
+    "samples": 78,
     "deviceName": "AMD Ryzen 9 5900XT 16-Core Processor"
    },
    "Core i7-13700KF": {
@@ -729,7 +729,7 @@
    },
    "GeForce RTX 5080": {
     "score": 9139.1,
-    "samples": 1443,
+    "samples": 1445,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 5080"
    },
