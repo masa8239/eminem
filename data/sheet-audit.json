@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T09:25:37.032Z",
+ "checkedAt": "2026-12-12T09:54:09.458Z",
  "issues": [
   {
    "category": "cpu",
@@ -351,7 +351,25 @@
   },
   {
    "category": "gpu",
+   "modelName": "GeForce GTX 1650",
+   "type": "price",
+   "issue": "価格が未入力または不正で、楽天からも取得できていません"
+  },
+  {
+   "category": "gpu",
    "modelName": "GeForce GTX 1060 3GB",
+   "type": "price",
+   "issue": "価格が未入力または不正で、楽天からも取得できていません"
+  },
+  {
+   "category": "gpu",
+   "modelName": "GeForce GTX 1650 GDDR6",
+   "type": "price",
+   "issue": "価格が未入力または不正で、楽天からも取得できていません"
+  },
+  {
+   "category": "gpu",
+   "modelName": "GeForce GTX 1650 GDDR5",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
@@ -742,6 +760,12 @@
   {
    "category": "cpu",
    "modelName": "Ryzen 9 3900XT",
+   "type": "stock",
+   "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
+  },
+  {
+   "category": "cpu",
+   "modelName": "Ryzen 5 5600GT",
    "type": "stock",
    "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
   },

@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T09:25:37.032Z",
+ "checkedAt": "2026-12-12T09:54:09.458Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
@@ -7,7 +7,7 @@
   "scores": {
    "Ryzen 9 9950X3D": {
     "score": 662.93,
-    "samples": 1321,
+    "samples": 1323,
     "deviceName": "AMD Ryzen 9 9950X3D 16-Core Processor"
    },
    "Ryzen 9 9950X": {
@@ -728,8 +728,8 @@
     "deviceName": "NVIDIA GeForce RTX 4090"
    },
    "GeForce RTX 5080": {
-    "score": 9139.1,
-    "samples": 1445,
+    "score": 9139.51,
+    "samples": 1446,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 5080"
    },
@@ -932,8 +932,8 @@
     "deviceName": "NVIDIA GeForce RTX 3060"
    },
    "GeForce RTX 2070": {
-    "score": 2105.4,
-    "samples": 66,
+    "score": 2106.65,
+    "samples": 67,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 2070"
    },
