@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-13T07:43:22.606Z",
+ "checkedAt": "2026-12-15T14:23:47.014Z",
  "issues": [
   {
    "category": "cpu",
@@ -316,12 +316,6 @@
   {
    "category": "gpu",
    "modelName": "Radeon RX 6700",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
-   "modelName": "Radeon RX 7600 XT",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
