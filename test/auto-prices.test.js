@@ -914,7 +914,35 @@ test('comparison pages pair close, rival and previous-generation products and st
   assert.match(lines[1], /GeForce RTX 5060 の方が ¥10,000 安く/);
   const html = comparePage(a, b, 'gpu', '2026/11/19', new Map());
   assert.match(html, /スコアの差は 21%/);
-  assert.match(html, /rel="canonical" href="https:\/\/eminem-steel\.vercel\.app\/p\/geforce-rtx-5060-vs-radeon-rx-9060-xt\.html"/);
+  assert.match(html, /rel="canonical" href="https:\/\/eminem-steel\.vercel\.app\/p\/geforce-rtx-5060-vs-radeon-rx-9060-xt\.html"/);  // どっちを選ぶ？（スコアと最安値から言えることだけ）
+  assert.match(html, /<h2>どっちを選ぶ？<\/h2>/);
+  assert.match(html, /性能を優先するなら Radeon RX 9060 XT。¥10,000 高くなる代わりに、スコアは 21% 上です。/);
+  assert.match(html, /予算を抑えるなら GeForce RTX 5060。1万円あたりのスコアはほぼ同じ/);
+  // パンくずの構造化データ
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  assert.equal(ld['@type'], 'BreadcrumbList');
+  assert.deepEqual(ld.itemListElement.map(x => x.name), ['BENCHCORE', 'GPU一覧', 'GeForce RTX 5060 と Radeon RX 9060 XT の比較']);
+  assert.equal(ld.itemListElement[2].item, 'https://eminem-steel.vercel.app/p/geforce-rtx-5060-vs-radeon-rx-9060-xt.html');
+});
+
+test('"which to choose" lines say only what the score and price show', () => {
+  const {chooseLines, breadcrumbLd} = require('../scripts/build-pages');
+  const g = (name, score, price) => ({name, score, offer: {price}});
+  // 高い方が割高: 安い方はコスパも上
+  const [hi, lo] = [g('A', 20000, 100000), g('B', 15000, 50000)];
+  const l1 = chooseLines(hi, lo);
+  assert.match(l1[0], /性能を優先するなら A。¥50,000 高くなる代わりに、スコアは 33% 上です。/);
+  assert.match(l1[1], /予算を抑えるなら B。1万円あたりのスコアも B の方が 50% 高いです。/);
+  // 高い方が割安
+  const l2 = chooseLines(g('A', 30000, 60000), g('B', 10000, 40000));
+  assert.match(l2[1], /ただし1万円あたりのスコアは A の方が 100% 高い/);
+  // スコアがほぼ同じなら安い方
+  assert.match(chooseLines(g('A', 10100, 60000), g('B', 10000, 50000))[0], /安い B を選ぶ理由が多い/);
+  // スコアが高く値段も安い組み合わせは、結論の行に任せて何も足さない
+  assert.deepEqual(chooseLines(g('A', 20000, 40000), g('B', 10000, 50000)), []);
+  // 名前に < が入っても script を閉じない
+  assert.ok(!breadcrumbLd([['a</script>', 'https://x/'], ['b', 'https://y/']]).includes('a</script>'));
+  assert.equal(breadcrumbLd([['only', 'https://x/']]), '');
 });
 
 test('budget builds stay within budget, use compatible parts and a balanced CPU', () => {
