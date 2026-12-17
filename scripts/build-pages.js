@@ -117,7 +117,15 @@ ul{padding-left:1.3em}li{margin-bottom:4px}
  table.parts tr:hover td{background:none}}
 `;
 
-function layout({title, description, canonical, body}) {
+// パンくず（トップ › 一覧 › このページ）を検索エンジン向けの構造化データ（BreadcrumbList）にする
+function breadcrumbLd(crumbs) {
+  if (!Array.isArray(crumbs) || crumbs.length < 2) return '';
+  const data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, item], i) => ({'@type': 'ListItem', position: i + 1, name, item}))};
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+}
+
+function layout({title, description, canonical, body, crumbs}) {
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -130,7 +138,7 @@ function layout({title, description, canonical, body}) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${esc(canonical)}">
-<meta name="theme-color" content="#ffffff">
+${breadcrumbLd(crumbs)}<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700;900&family=Archivo:wdth,wght@125,700;125,800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>${STYLE}</style>
@@ -251,7 +259,8 @@ ${near.length ? `<h2>近い性能の${cat}（${key === 'score' ? (item.category 
 <ol class="rows plain">${nearRows}</ol>` : ''}
 ${(item.pairs || []).length ? `<h2>${esc(item.name)} とほかの${cat}の比較</h2><ul class="rows plain">${item.pairs.map(([p, q]) => pairRow(p, q)).join('')}</ul>` : ''}
 <p style="margin-top:24px"><a href="/?page=${item.category}-rank">${cat}ランキングをすべて見る</a> ・ <a href="/?page=${item.category}-compare">${cat}を2つ選んで比較する</a></p>`;
-  return layout({title, description, canonical, body});
+  const crumbs = [['BENCHCORE', `${SITE}/`], [`${cat}一覧`, `${SITE}/p/${item.category}.html`], [item.name, canonical]];
+  return layout({title, description, canonical, body, crumbs});
 }
 
 // ---- 2製品の比較ページ（p/<A>-vs-<B>.html） ----
@@ -306,9 +315,35 @@ function compareSummary(a, b, metric) {
   else lines.push(`最安値は ${cheap.name} の方が ${yen(Math.abs(pa - pb))} 安くなっています。`);
   const va = a.score / pa, vb = b.score / pb;
   const [better] = va >= vb ? [a, b] : [b, a];
-  if (Math.abs(pct(va, vb)) >= 3) lines.push(`価格あたりのスコア（1万円あたり）は ${better.name} の方が ${Math.abs(pct(va, vb))}% 高く、コスパでは ${better.name} が上です。`);
+  // 「高い方が低い方より何%高いか」で書く（スコアの行と同じ。以前は低い方を基準にしていて、差が小さく出ることがあった）
+  const vd = pct(Math.max(va, vb), Math.min(va, vb));
+  if (vd >= 3) lines.push(`価格あたりのスコア（1万円あたり）は ${better.name} の方が ${vd}% 高く、コスパでは ${better.name} が上です。`);
   else lines.push('価格あたりのスコア（1万円あたり）はほぼ同じです。');
   if (dd >= 3 && hi === cheap && pa !== pb) lines.push(`${hi.name} は、スコアが高く値段も安いので、この2つでは ${hi.name} を選ぶ理由が多い組み合わせです。`);
+  return lines;
+}
+
+// 「どっちを選ぶ？」: スコアと最安値だけから言えることを、選ぶ人の立場（性能優先・予算優先）で書く。
+// ゲームの快適さなど、データにない推測は書かない。
+function chooseLines(a, b) {
+  const pa = a.offer.price, pb = b.offer.price;
+  if (!(pa > 0 && pb > 0 && a.score > 0 && b.score > 0)) return [];
+  const [hi, lo] = a.score >= b.score ? [a, b] : [b, a];
+  const dd = pct(hi.score, lo.score);
+  const [cheap] = pa <= pb ? [a, b] : [b, a];
+  const better = a.score / pa >= b.score / pb ? a : b;
+  const gap = Math.abs(pa - pb);
+  if (dd < 3) {
+    return pa === pb ? [] : [`スコアはほぼ同じなので、${yen(gap)} 安い ${cheap.name} を選ぶ理由が多い組み合わせです。`];
+  }
+  if (hi === cheap) return []; // 「スコアが高く値段も安い」は結論の最後の行で書いている
+  const lines = [`性能を優先するなら ${hi.name}。${yen(gap)} 高くなる代わりに、スコアは ${dd}% 上です。`];
+  const vd = pct(Math.max(a.score / pa, b.score / pb), Math.min(a.score / pa, b.score / pb));
+  lines.push(vd < 3
+    ? `予算を抑えるなら ${cheap.name}。1万円あたりのスコアはほぼ同じなので、差額 ${yen(gap)} を性能に使うかどうかで決めてよい組み合わせです。`
+    : better === cheap
+      ? `予算を抑えるなら ${cheap.name}。1万円あたりのスコアも ${cheap.name} の方が ${vd}% 高いです。`
+      : `予算を抑えるなら ${cheap.name}。ただし1万円あたりのスコアは ${better.name} の方が ${vd}% 高いので、差額を出せるなら ${better.name} の方が割安です。`);
   return lines;
 }
 
@@ -350,12 +385,14 @@ function comparePage(a, b, category, updated, pairsOf) {
 <p class="note">${updated}更新。スコアは公開されているベンチマークの値、最安値は毎日自動で取得した価格です。</p>
 <h2>結論（数字から）</h2>
 <ul>${compareSummary(a, b, metric).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+${(() => { const c = chooseLines(a, b); return c.length ? `<h2>どっちを選ぶ？</h2>\n<ul>${c.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''; })()}
 <h2>性能・価格・仕様の比較</h2>
 <div style="overflow-x:auto"><table class="list"><tr><th></th><th><a href="/p/${a.slug}.html">${esc(a.name)}</a></th><th><a href="/p/${b.slug}.html">${esc(b.name)}</a></th></tr>${rows.join('')}</table></div>
 <p class="note">ベンチマークのスコアは測定環境で変わります。ゲームでの差は、タイトルや解像度によってスコアの差より大きくも小さくもなります。</p>
 ${relA || relB ? `<h2>ほかの比較</h2><ul class="rows plain">${relA}${relB}</ul>` : ''}
 <p style="margin-top:24px"><a href="/?page=${category}-compare">好きな${cat}を2つ選んで比較する</a> ・ <a href="/p/${category}-vs.html">${cat}の比較ページ一覧</a></p>`;
-  return layout({title, description, canonical, body});
+  const crumbs = [['BENCHCORE', `${SITE}/`], [`${cat}一覧`, `${SITE}/p/${category}.html`], [`${a.name} と ${b.name} の比較`, canonical]];
+  return layout({title, description, canonical, body, crumbs});
 }
 
 function compareIndexPage(category, pairs, updated) {
@@ -415,7 +452,8 @@ function budgetPage(b, all, updated) {
 <p class="note">価格は毎日変わるため、構成も毎日変わることがあります。マザーボードは、新しいCPUを使うときにBIOSの更新が必要な場合があります。購入前に、メーカーの対応CPU一覧を確認してください。</p>
 <p><a href="/?page=builder">構成ビルダーでパーツを入れ替えて試す</a></p>
 ${others ? `<h2>ほかの予算の構成</h2><ul>${others}</ul>` : ''}`;
-  return layout({title, description, canonical, body});
+  const crumbs = [['BENCHCORE', `${SITE}/`], ['予算別のゲーミングPC構成', `${SITE}/p/gaming-pc.html`], [`予算${man(b.budget)}`, canonical]];
+  return layout({title, description, canonical, body, crumbs});
 }
 
 function budgetIndexPage(builds, updated) {
@@ -485,4 +523,4 @@ async function main(options = {}) {
 }
 
 if (require.main === module) main().then(code => { process.exitCode = code; }).catch(error => { console.error('製品ページの作成に失敗しました', error && error.message); process.exitCode = 1; });
-module.exports = {main, budgetPage, buildData, productPage, comparePairs, comparePage, compareSummary, slug};
+module.exports = {main, budgetPage, buildData, productPage, comparePairs, comparePage, compareSummary, chooseLines, breadcrumbLd, slug};
