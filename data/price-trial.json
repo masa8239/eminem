@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T22:26:51.111Z",
+ "checkedAt": "2026-12-17T23:08:48.854Z",
  "method": "売り場で絞り、関連の高い順に2ページ（100件）を見る（一致がなければ絞らずに1ページ）。採用: 基準価格があれば0.7〜1.8倍、なければ一致3件以上で中央値の0.75〜1.5倍。同じ価格帯に2店以上",
  "genre": {
   "id": "40331",
@@ -1403,7 +1403,7 @@
    "modelName": "Radeon RX 9060 XT",
    "current": {
     "price": 96093,
-    "shop": "ECJOY!"
+    "shop": "エクセレントショップ"
    },
    "trial": {
     "hits": 63,
@@ -1427,8 +1427,8 @@
   {
    "modelName": "Radeon RX 9060 XT 8GB",
    "current": {
-    "price": 87800,
-    "shop": "Joshin web"
+    "price": 82280,
+    "shop": "ドスパラYahoo!店"
    },
    "trial": {
     "hits": 63,
