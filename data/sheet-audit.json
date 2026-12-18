@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T22:26:51.111Z",
+ "checkedAt": "2026-12-18T22:24:44.604Z",
  "issues": [
   {
    "category": "cpu",
@@ -328,6 +328,12 @@
   {
    "category": "gpu",
    "modelName": "Arc A580",
+   "type": "price",
+   "issue": "価格が未入力または不正で、楽天からも取得できていません"
+  },
+  {
+   "category": "gpu",
+   "modelName": "GeForce RTX 3050",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
