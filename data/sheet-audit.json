@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T22:24:44.604Z",
+ "checkedAt": "2026-12-20T21:54:20.415Z",
  "issues": [
   {
    "category": "cpu",
@@ -309,12 +309,6 @@
   },
   {
    "category": "gpu",
-   "modelName": "Arc A750",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
    "modelName": "Radeon RX 6700",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
@@ -328,12 +322,6 @@
   {
    "category": "gpu",
    "modelName": "Arc A580",
-   "type": "price",
-   "issue": "価格が未入力または不正で、楽天からも取得できていません"
-  },
-  {
-   "category": "gpu",
-   "modelName": "GeForce RTX 3050",
    "type": "price",
    "issue": "価格が未入力または不正で、楽天からも取得できていません"
   },
@@ -898,6 +886,12 @@
   {
    "category": "gpu",
    "modelName": "Radeon RX 7600 XT",
+   "type": "stock",
+   "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
+  },
+  {
+   "category": "gpu",
+   "modelName": "GeForce RTX 4060",
    "type": "stock",
    "issue": "直近5回の価格取得で、新品の出品が見つかりませんでした。中古しか売っていないなら「販売終了」にチェックしてください"
   },
