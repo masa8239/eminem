@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T21:54:20.415Z",
+ "checkedAt": "2026-12-22T00:58:56.137Z",
  "method": "売り場で絞り、関連の高い順に2ページ（100件）を見る（一致がなければ絞らずに1ページ）。採用: 基準価格があれば0.7〜1.8倍、なければ一致3件以上で中央値の0.75〜1.5倍。同じ価格帯に2店以上",
  "genre": {
   "id": "40331",
@@ -13,7 +13,7 @@
   "onlyCurrent": 5,
   "both": 24,
   "priceDiffMedianPct": 0,
-  "priceDiffOver10Pct": 4
+  "priceDiffOver10Pct": 3
  },
  "models": [
   {
@@ -23,20 +23,20 @@
     "shop": "Quality Shop"
    },
    "trial": {
-    "hits": 27,
-    "matched": 22,
+    "hits": 26,
+    "matched": 21,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 22
+     "40331 グラフィックボード、ビデオカード": 21
     },
     "rejected": {
      "除外する語「セット」を含む": 1,
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 4
     },
-    "median": 1519617.5,
+    "median": 1519618,
     "price": 1297999,
     "shop": "Quality Shop",
-    "shops": 4,
+    "shops": 5,
     "itemName": "[新品未開封] MSI GeForce RTX 5090 32G VENTUS 3X OC GDDR7 CUDAコア21760基 Boost 2437MHz",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fquality-shop%2Fm-msi-5090-1633.html"
    }
@@ -48,14 +48,14 @@
     "shop": "ドスパラYahoo!店"
    },
    "trial": {
-    "hits": 30,
-    "matched": 30,
+    "hits": 29,
+    "matched": 29,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 30
+     "40331 グラフィックボード、ビデオカード": 29
     },
     "rejected": {},
-    "median": 413210.5,
+    "median": 408421,
     "price": 309800,
     "shop": "ドスパラYahoo!店",
     "shops": 3,
@@ -88,27 +88,27 @@
   {
    "modelName": "GeForce RTX 5070",
    "current": {
-    "price": 148000,
-    "shop": "ドスパラYahoo!店"
+    "price": 154220,
+    "shop": "ディーライズ2号"
    },
    "trial": {
-    "hits": 66,
-    "matched": 36,
+    "hits": 64,
+    "matched": 34,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 36
+     "40331 グラフィックボード、ビデオカード": 34
     },
     "rejected": {
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 17,
      "除外する語「並行輸入」を含む": 12,
      "除外する語「デスクトップ」を含む": 1
     },
-    "median": 192173,
-    "price": 148000,
-    "shop": "ドスパラYahoo!店",
-    "shops": 8,
-    "itemName": "Palit(パリット) GeForce RTX 5070 Infinity 3 12GB / NE75070019K9-GB2050S / グラフィックボード",
-    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic522671.html"
+    "median": 197140,
+    "price": 158053,
+    "shop": "ツクモ パソコン Yahoo!店",
+    "shops": 7,
+    "itemName": "Gainward GeForce RTX 5070 Python III　NE75070019K9-GB2050T",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftsukumo-y%2F4710562245110.html"
    }
   },
   {
@@ -118,20 +118,20 @@
     "shop": "ドスパラYahoo!店"
    },
    "trial": {
-    "hits": 84,
-    "matched": 21,
+    "hits": 87,
+    "matched": 24,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 21
+     "40331 グラフィックボード、ビデオカード": 24
     },
     "rejected": {
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 49,
      "除外する語「並行輸入」を含む": 14
     },
-    "median": 174286,
+    "median": 176980,
     "price": 148000,
     "shop": "ドスパラYahoo!店",
-    "shops": 6,
+    "shops": 5,
     "itemName": "PNY VCG5060T16DFXPB1-O (GeForce RTX 5060 Ti OC 16GB)",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic625088.html"
    }
@@ -139,24 +139,24 @@
   {
    "modelName": "GeForce RTX 5060",
    "current": {
-    "price": 78000,
+    "price": 82800,
     "shop": "ドスパラYahoo!店"
    },
    "trial": {
-    "hits": 99,
-    "matched": 19,
+    "hits": 100,
+    "matched": 18,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 19
+     "40331 グラフィックボード、ビデオカード": 18
     },
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 65,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 67,
      "除外する語「並行輸入」を含む": 15
     },
-    "median": 94716,
-    "price": 78000,
+    "median": 93548,
+    "price": 82800,
     "shop": "ドスパラYahoo!店",
-    "shops": 4,
+    "shops": 6,
     "itemName": "Palit NE75060V19P1-GB2051L (GeForce RTX 5060 Infinity 2 OC V1 8GB)",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic663514.html"
    }
@@ -210,7 +210,7 @@
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 7,
      "除外する語「平行輸入」を含む": 1
     },
-    "median": 625900,
+    "median": 625550,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -269,8 +269,8 @@
      "40331 グラフィックボード、ビデオカード": 12
     },
     "rejected": {
-     "除外する語「並行輸入」を含む": 4,
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 11
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 11,
+     "除外する語「並行輸入」を含む": 4
     },
     "median": 331980,
     "price": 289980,
@@ -294,7 +294,7 @@
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 39,
      "除外する語「並行輸入」を含む": 2
     },
-    "median": 362900,
+    "median": 362800,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -331,7 +331,7 @@
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 7,
      "除外する語「並行輸入」を含む": 3
     },
-    "median": 252850,
+    "median": 252650,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -350,7 +350,7 @@
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 23,
      "除外する語「平行輸入」を含む": 2
     },
-    "median": 244600,
+    "median": 244500,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -451,7 +451,7 @@
      "除外する語「バックプレート」を含む": 2,
      "除外する語「平行輸入」を含む": 3
     },
-    "median": 273700,
+    "median": 269203,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -470,11 +470,11 @@
     },
     "rejected": {
      "除外する語「並行輸入」を含む": 6,
-     "除外する語「バックプレート」を含む": 2,
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 4,
+     "除外する語「バックプレート」を含む": 2,
      "除外する語「平行輸入」を含む": 4
     },
-    "median": 203898,
+    "median": 203848,
     "price": 143000,
     "shop": "PCパーツ屋さん",
     "shops": 2,
@@ -495,12 +495,12 @@
     "rejected": {
      "除外する語「未使用」を含む": 1,
      "除外する語「訳あり」を含む": 2,
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 25,
      "除外する語「並行輸入」を含む": 5,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 25,
      "除外する語「バックプレート」を含む": 8,
      "除外する語「平行輸入」を含む": 5
     },
-    "median": 207650,
+    "median": 207550,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -522,15 +522,15 @@
      "除外する語「平行輸入」を含む": 3,
      "除外する語「バックプレート」を含む": 1
     },
-    "median": 136400,
+    "median": 136300,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
   {
    "modelName": "GeForce RTX 3060",
    "current": {
-    "price": 83090,
-    "shop": "パソコン工房 Yahoo!店"
+    "price": 73474,
+    "shop": "ツクモ パソコン Yahoo!店"
    },
    "trial": {
     "hits": 75,
@@ -546,7 +546,7 @@
      "除外する語「バンドル」を含む": 1,
      "除外する語「平行輸入」を含む": 5
     },
-    "median": 137980,
+    "median": 139040,
     "price": 73474,
     "shop": "ツクモ パソコン Yahoo!店",
     "shops": 6,
@@ -557,27 +557,27 @@
   {
    "modelName": "Radeon RX 9070 XT",
    "current": {
-    "price": 187490,
+    "price": 189380,
     "shop": "ディーライズ2号"
    },
    "trial": {
-    "hits": 54,
-    "matched": 28,
+    "hits": 52,
+    "matched": 26,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 28
+     "40331 グラフィックボード、ビデオカード": 26
     },
     "rejected": {
      "除外する語「セット」を含む": 1,
      "除外する語「並行輸入」を含む": 23,
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 2
     },
-    "median": 222532.5,
-    "price": 164800,
-    "shop": "ドスパラYahoo!店",
+    "median": 229130,
+    "price": 166300,
+    "shop": "駿河屋Yahoo!店",
     "shops": 2,
-    "itemName": "ASRock Radeon RX 9070 XT Steel Legend 16GB (RX9070XT SL 16G)",
-    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic518907.html"
+    "itemName": "新品グラフィックボード Swift RX 9070 XT Triple Fan Edition グラフィックボ",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2F170006245000.html"
    }
   },
   {
@@ -594,8 +594,8 @@
      "40331 グラフィックボード、ビデオカード": 1
     },
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 73,
-     "除外する語「並行輸入」を含む": 7
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 72,
+     "除外する語「並行輸入」を含む": 8
     },
     "median": 216123,
     "reason": "同じ価格帯で売っている店が1つだけ"
@@ -684,15 +684,14 @@
    "modelName": "Radeon RX 7600 XT",
    "current": null,
    "trial": {
-    "hits": 3,
-    "matched": 3,
+    "hits": 2,
+    "matched": 2,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 3
+     "40331 グラフィックボード、ビデオカード": 2
     },
     "rejected": {},
-    "median": 215600,
-    "reason": "同じ価格帯で売っている店が1つだけ"
+    "reason": "基準価格なし・一致する出品が3件未満"
    }
   },
   {
@@ -702,7 +701,7 @@
     "shop": "ワイズスリーワン31"
    },
    "trial": {
-    "hits": 11,
+    "hits": 10,
     "matched": 3,
     "genre": "しぼる",
     "matchedGenres": {
@@ -712,7 +711,7 @@
      "除外する語「未使用」を含む": 1,
      "除外する語「並行輸入」を含む": 3,
      "除外する語「平行輸入」を含む": 1,
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 3
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 2
     },
     "median": 74125,
     "price": 72370,
@@ -800,10 +799,10 @@
     },
     "median": 308980,
     "price": 308980,
-    "shop": "カリフォルニアマーケット",
+    "shop": "アメリカンストリート",
     "shops": 4,
     "itemName": "MSI Radeon RX 6800 GAMING X TRIO 16G グラフィックスボード VD7459 送料無料",
-    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcaliforniamarket%2Fayrhkqrkc4.html"
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Famericanstreet%2Fayrhkqrkc4.html"
    }
   },
   {
@@ -884,18 +883,18 @@
     "shop": "ニコヤ商店"
    },
    "trial": {
-    "hits": 18,
-    "matched": 11,
+    "hits": 17,
+    "matched": 10,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 11
+     "40331 グラフィックボード、ビデオカード": 10
     },
     "rejected": {
      "除外する語「並行輸入」を含む": 2,
      "除外する語「平行輸入」を含む": 4,
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 1
     },
-    "median": 100750,
+    "median": 100600,
     "price": 65800,
     "shop": "測定の森Yahoo!ショッピング店",
     "shops": 2,
@@ -910,20 +909,20 @@
     "shop": "ドスパラYahoo!店"
    },
    "trial": {
-    "hits": 84,
+    "hits": 87,
     "matched": 32,
     "genre": "しぼる",
     "matchedGenres": {
      "40331 グラフィックボード、ビデオカード": 32
     },
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 44,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 47,
      "除外する語「並行輸入」を含む": 8
     },
     "median": 117142.5,
-    "price": 89800,
+    "price": 94780,
     "shop": "ドスパラYahoo!店",
-    "shops": 3,
+    "shops": 6,
     "itemName": "Palit(パリット)  GeForce RTX 5060 Ti Dual 8GB / NE7506T019P1 / グラフィックボード",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic523107.html"
    }
@@ -983,7 +982,7 @@
      "除外する語「並行輸入」を含む": 1,
      "除外する語「バックプレート」を含む": 1
     },
-    "median": 138500,
+    "median": 138400,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -1005,12 +1004,12 @@
    "modelName": "GeForce RTX 3060 8GB",
    "current": null,
    "trial": {
-    "hits": 105,
+    "hits": 103,
     "matched": 0,
     "genre": "しぼらない",
     "matchedGenres": {},
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 103,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 101,
      "除外する語「並行輸入」を含む": 1,
      "除外する語「SSD」を含む": 1
     },
@@ -1045,15 +1044,15 @@
   {
    "modelName": "GeForce GTX 1660 SUPER",
    "current": {
-    "price": 62772,
-    "shop": "ジアテンツー2"
+    "price": 56975,
+    "shop": "ユウリンポート"
    },
    "trial": {
-    "hits": 28,
-    "matched": 8,
+    "hits": 25,
+    "matched": 5,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 8
+     "40331 グラフィックボード、ビデオカード": 5
     },
     "rejected": {
      "除外する語「未使用」を含む": 2,
@@ -1061,7 +1060,7 @@
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 6,
      "除外する語「平行輸入」を含む": 5
     },
-    "median": 83282,
+    "median": 99800,
     "price": 56975,
     "shop": "ユウリンポート",
     "shops": 2,
@@ -1073,18 +1072,18 @@
    "modelName": "GeForce GTX 1660",
    "current": null,
    "trial": {
-    "hits": 55,
+    "hits": 52,
     "matched": 6,
     "genre": "しぼる",
     "matchedGenres": {
      "40331 グラフィックボード、ビデオカード": 6
     },
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 46,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 43,
      "除外する語「並行輸入」を含む": 2,
      "除外する語「平行輸入」を含む": 1
     },
-    "median": 96750,
+    "median": 96700,
     "price": 78641,
     "shop": "ジアテンツー2",
     "shops": 2,
@@ -1172,7 +1171,7 @@
     "rejected": {
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 2
     },
-    "median": 109300,
+    "median": 109250,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -1191,7 +1190,7 @@
      "除外する語「並行輸入」を含む": 2,
      "除外する語「平行輸入」を含む": 2
     },
-    "median": 100200,
+    "median": 100100,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -1228,7 +1227,7 @@
      "除外する語「並行輸入」を含む": 2,
      "除外する語「平行輸入」を含む": 2
     },
-    "median": 100200,
+    "median": 100100,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -1245,7 +1244,7 @@
     "rejected": {
      "除外する語「並行輸入」を含む": 1
     },
-    "median": 125500,
+    "median": 125400,
     "reason": "価格が相場から外れている"
    }
   },
@@ -1264,7 +1263,7 @@
      "除外する語「並行輸入」を含む": 2,
      "除外する語「平行輸入」を含む": 2
     },
-    "median": 100200,
+    "median": 100100,
     "reason": "同じ価格帯で売っている店が1つだけ"
    }
   },
@@ -1310,10 +1309,10 @@
     "genre": "しぼらない",
     "matchedGenres": {},
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 59,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 60,
      "除外する語「並行輸入」を含む": 1,
-     "除外する語「パソコン」を含む": 2,
-     "除外する語「ノート」を含む": 1
+     "除外する語「ノート」を含む": 1,
+     "除外する語「パソコン」を含む": 1
     },
     "reason": "一致する新品単品の出品なし"
    }
@@ -1337,7 +1336,7 @@
      "除外する語「平行輸入」を含む": 3,
      "除外する語「ブラケット」を含む": 1
     },
-    "median": 19840,
+    "median": 19552,
     "price": 15680,
     "shop": "ドスパラYahoo!店",
     "shops": 5,
@@ -1352,17 +1351,17 @@
     "shop": "パソコン工房 Yahoo!店"
    },
    "trial": {
-    "hits": 12,
-    "matched": 7,
+    "hits": 14,
+    "matched": 9,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 7
+     "40331 グラフィックボード、ビデオカード": 9
     },
     "rejected": {
      "除外する語「並行輸入」を含む": 4,
      "型番が違う（別のモデル・グレード・容量、または複数の型番）": 1
     },
-    "median": 82743,
+    "median": 96580,
     "price": 75556,
     "shop": "パソコン工房 Yahoo!店",
     "shops": 2,
@@ -1377,19 +1376,19 @@
     "shop": "ツクモ パソコン Yahoo!店"
    },
    "trial": {
-    "hits": 18,
-    "matched": 12,
+    "hits": 19,
+    "matched": 13,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 12
+     "40331 グラフィックボード、ビデオカード": 13
     },
     "rejected": {
      "除外する語「並行輸入」を含む": 6
     },
-    "median": 115150,
+    "median": 110800,
     "price": 105053,
     "shop": "ツクモ パソコン Yahoo!店",
-    "shops": 4,
+    "shops": 5,
     "itemName": "CXA-RX9070GRE-12G/TF/BK",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftsukumo-y%2F4988755077415.html"
    }
@@ -1412,9 +1411,9 @@
      "除外する語「並行輸入」を含む": 15
     },
     "median": 142932,
-    "price": 89800,
+    "price": 97800,
     "shop": "ドスパラYahoo!店",
-    "shops": 2,
+    "shops": 7,
     "itemName": "ASRock AMD Radeon RX 9060 XT Challenger 16GB (RX9060XT CL 16G) ドスパラ限定モデル",
     "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic568028.html"
    }
@@ -1422,26 +1421,26 @@
   {
    "modelName": "Radeon RX 9060 XT 8GB",
    "current": {
-    "price": 82280,
-    "shop": "ドスパラYahoo!店"
+    "price": 87800,
+    "shop": "Joshin web"
    },
    "trial": {
     "hits": 53,
-    "matched": 9,
+    "matched": 8,
     "genre": "しぼる",
     "matchedGenres": {
-     "40331 グラフィックボード、ビデオカード": 9
+     "40331 グラフィックボード、ビデオカード": 8
     },
     "rejected": {
-     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 40,
+     "型番が違う（別のモデル・グレード・容量、または複数の型番）": 41,
      "除外する語「並行輸入」を含む": 4
     },
-    "median": 94526,
-    "price": 82280,
-    "shop": "ドスパラYahoo!店",
+    "median": 95602,
+    "price": 87800,
+    "shop": "Joshin web",
     "shops": 3,
-    "itemName": "GIGABYTE GV-R9060XTGAMING OC-8GD (Radeon RX 9060 XT 8GB)",
-    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdospara-y%2Fic528538.html"
+    "itemName": "Crowxis｜クロウシス Crowxis Radeon RX 9060 XT デュアルファン搭載 グラフィックボード CXA-RX9060XT-8G/ DF/ BK 返品種別B",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3788087&pid=892754438&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin%2F4988755077453-44-48276.html"
    }
   },
   {
