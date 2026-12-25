@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T23:13:31.351Z",
+ "checkedAt": "2026-12-25T23:11:12.440Z",
  "source": "https://opendata.blender.org/",
  "note": "Blender Open Data（公開データ・利用制限なし）の中央値。測定数3件以上のみ。GPUは一番速い計算方式の値",
  "cpu": {
@@ -794,8 +794,8 @@
     "deviceName": "NVIDIA GeForce RTX 3080 Ti"
    },
    "GeForce RTX 4070": {
-    "score": 5218.96,
-    "samples": 262,
+    "score": 5215.64,
+    "samples": 263,
     "computeType": "OPTIX",
     "deviceName": "NVIDIA GeForce RTX 4070"
    },
